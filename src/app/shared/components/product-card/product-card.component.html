@@ -1,0 +1,20 @@
+<ng-container *ngIf="ProductArr.length > 0 ; else noproduct" class="mt-5">
+    <mat-card *ngFor="let pro of ProductArr; trackBy : trackByFun">
+        <mat-card-title>
+            <h1>{{pro.pName}}</h1>
+        </mat-card-title>
+        <mat-card-content>
+            <p>{{pro.Pdetail}}</p>
+            <strong>{{pro.pStatus}}</strong>
+        </mat-card-content>
+        <mat-card-actions class="d-flex justify-content-between">
+            <button (click)="onPStatusChange(pro.pId, ProductEnum.Inprogress)" mat-raised-button color="primary">Inprogress</button>
+            <button (click)="onPStatusChange(pro.pId, ProductEnum.Dispatch)" mat-raised-button color="accent">Dispatch</button>
+            <button (click)="onPStatusChange(pro.pId, ProductEnum.Delivered)" mat-raised-button color="warn">Delivered</button>
+
+        </mat-card-actions>
+    </mat-card>
+</ng-container>
+<ng-template #noproduct>
+    <p class="alert alert-info">No Product Is Added Yet !!</p>
+</ng-template>
